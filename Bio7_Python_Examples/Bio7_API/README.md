@@ -36,12 +36,19 @@ Start Python with the Python button of the main toolbar (or the console).
 | 24_Classes_in_Files/main.py | The same model with one class per file (modules of a folder): run main.py |
 | 25_3D_Plots.py | 3D plots (OpenGL) in the 3D view: `bio7.plot3d()` with `scatter3d`, `surface3d`, `contour3d`, `bars3d` (2D histogram), `line3d`, `wireframe3d`, `pie3d`, HTML export (WebGL) |
 | 26_3D_Dynamic_Plots.py | Dynamic 3D plots: an evolving histogram and growing line graphs updated in each step (`plot=p`), random walkers recorded as HTML animation (`bio7.plot3d_recorder()`), `boxplot3d`, `violin3d`, `area3d`, `radar3d`, `rose3d`, `treemap3d` |
+| 27_Views_and_Perspectives.py | Views and perspectives with the Java API (`Work.openPerspective`, `openView`, `activateView`, `closeView`), the label and icon of the Custom perspective, its panels filled with SWT widgets in the UI thread (`java.ui`: a text, an HTML report in a browser widget, a label updated by the script), a slider and a button which call Python (`java.listen`) and an ImageJ image in its own view (`Work.showImageInPanel`); the ids of the perspectives, views and panels |
+| 28_Widgets_and_Events.py | Widgets which call Python (`java.listen`, `java.unlisten`): a histogram explorer in the Custom perspective with a combo, a slider, a spinner, a check box, a text (`Modify`, `DefaultSelection`) and buttons; a log of the events, the mouse and the keys on a canvas (`MouseDown`, `KeyDown`) |
+| 29_WindowBuilder_Panel.py | A panel designed with the WindowBuilder (`Bio7_Java_Examples/src/gui/windowbuilder/SamplePanel.java`) compiled with `java.source`, created in the Custom perspective; its widgets call Python (`java.listen`): a histogram explorer |
+| 30_WindowBuilder_Data_Entry.py | A window designed with the WindowBuilder (`DataEntryShell.java`): a form, buttons and a table which call Python; the observations as list (and pandas pivot table), a summary and a CSV file |
+| 31_WindowBuilder_Bar_Canvas.py | A custom widget which paints in Java (`BarCanvas` in `BarChartPanel`, designed with the WindowBuilder): Python computes the data (`setValues` with a numpy array, `setLabels`), a click selects the bar under the mouse (`getBarAt`), the arrow keys move the selection, an animation of 120 frames |
 
 The Java API (`from bio7 import java`): `java.ij.IJ` (or `java.type("ij.IJ")`) is a class, calling it
 creates an object, its static methods and fields are attributes. Java objects are proxies with their
 methods and fields; numbers, strings and arrays are converted (Java arrays as numpy arrays, `byte[]`
 and `short[]` as uint8/uint16 as the pixels of ImageJ). `java.ui(obj).method()` calls a method in the
-UI thread (SWT widgets).
+UI thread (SWT widgets). `java.listen(widget, event, function)` calls a Python function for an
+event of an SWT widget (e.g., `"Selection"` of a button), `java.unlisten(id)` removes it. `java.source(file)` compiles a Java source file (e.g., a panel designed with the
+WindowBuilder) and returns its class.
 | Python_API.groovy | The Java API `PythonUtil` (toPython, fromPython, imageToPython, pythonToR, rToPython) |
 
 The examples 06-15 use the current ImageJ image (without an open image a sample image of scikit-image).

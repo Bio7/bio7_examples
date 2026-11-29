@@ -18,6 +18,22 @@ Start R in Bio7 (embedded R) and run the scripts in the R editor or with
 | 06_3D_Plots.R | 3D plots (OpenGL) in the 3D view: scatter, surface with contours, 2D histogram bars, line, colored points with a wireframe, pie, HTML export (WebGL) |
 | 07_3D_Dynamic_Plots.R | Dynamic 3D plots: an evolving histogram and growing line graphs updated in each step (`plot = p`), random walkers recorded as HTML animation (`bio7_plot3d_recorder()`), box plot, violin, area, radar, rose and treemap charts |
 | 08_Progress_and_Jobs.R | The progress of R as Bio7 jobs: `bio7_progress()`, named tasks with `bio7_task()`, an unknown total, stopping a long calculation |
+| 09_Views_and_Perspectives.R | Views and perspectives with the Java API (`Work$openPerspective`, `openView`, `activateView`, `closeView`), the label and icon of the Custom perspective, its panels filled with SWT widgets in the UI thread (`bio7_java_ui`: a text, an HTML report in a browser widget, a label updated by the script), a slider and a button which call R (`bio7_java_listen`) and an ImageJ image in its own view (`Work$showImageInPanel`); the ids of the perspectives, views and panels |
+| 10_Widgets_and_Events.R | Widgets which call R (`bio7_java_listen`, `bio7_java_unlisten`): a histogram explorer in the Custom perspective with a combo, a slider, a spinner, a check box, a text (`Modify`, `DefaultSelection`) and buttons; a log of the events, the mouse and the keys on a canvas (`MouseDown`, `KeyDown`) |
+| 11_Filters_and_Edges.R | Filters with matrix operations: Gaussian blur, Sobel gradient (magnitude, direction), Laplacian of Gaussian; compared with Gaussian Blur and Find Edges of ImageJ; the directions of the strong edges |
+| 12_KMeans_Color_Segmentation.R | A color segmentation of an RGB image with `kmeans` in the Lab color space: a label image, the masks as stack, the image in the cluster colors (an RGB image from R: a raw array), the areas and the color plane |
+| 13_PCA_of_Channels.R | `prcomp` of the R, G and B values of the pixels: the components as stack, the loadings, the explained variance and a decorrelation stretch |
+| 14_Fourier_Filtering.R | The 2D Fourier transform (`fft` of a matrix): the power spectrum, low-, high- and band-pass filters, a notch filter which removes a periodic pattern, the radial power spectrum |
+| 15_Thresholds_and_Objects.R | The thresholds of Otsu, the triangle and the mean computed in R and compared with ImageJ (`setAutoThreshold`, `getThreshold`); the objects labeled by ImageJ (Count Masks) and measured in R |
+| 16_Stacks_Projections_Profiles.R | A stack made in R (moving cells): maximum, mean, standard deviation and time-of-maximum projections, the profile of a pixel over the slices, a line profile of ImageJ (`getProfile`), a kymograph |
+| 17_Object_Clustering.R | The objects measured by the particle analyzer, clustered with PCA, k-means and a hierarchical clustering; the outlines colored by cluster in an overlay (Java API: `RoiManager`, `Overlay`) |
+| 18_Texture_GLCM.R | The gray level co-occurrence matrix of tiles and the features of Haralick (contrast, homogeneity, energy, entropy, correlation) as maps; the tiles segmented by texture with k-means |
+| 19_Distance_Map_Watershed.R | Touching cells: a distance map in R (chamfer) and of ImageJ (Distance Map), the watershed of ImageJ, the objects counted before and after, the cut lines |
+| 20_Batch_Processing.R | Batch processing of TIFF files: open, segment and measure each file with ImageJ (`bio7_progress`), the results as data frame, an analysis of variance and Tukey's test of three treatments, a CSV file |
+| 21_Pixel_Classification.R | A pixel classification with a logistic regression (`glm`) of filter features (blurs, difference of Gaussians, gradient, variance) under an uneven illumination; compared with a global threshold |
+| 22_WindowBuilder_Panel.R | A panel designed with the WindowBuilder (`Bio7_Java_Examples/src/gui/windowbuilder/SamplePanel.java`) compiled with `bio7_java_source`, created in the Custom perspective; its widgets call R (`bio7_java_listen`): a histogram explorer |
+| 23_WindowBuilder_Data_Entry.R | A window designed with the WindowBuilder (`DataEntryShell.java`): a form, buttons and a table which call R; the observations in a data frame, a cross table, a bar plot and a CSV file |
+| 24_WindowBuilder_Bar_Canvas.R | A custom widget which paints in Java (`BarCanvas` in `BarChartPanel`, designed with the WindowBuilder): R computes the data (`setValues`, `setLabels`), a click selects the bar under the mouse (`getBarAt`), the arrow keys move the selection, an animation of 120 frames |
 
 ## The functions
 
@@ -38,6 +54,9 @@ Start R in Bio7 (embedded R) and run the scripts in the R editor or with
 | `J(class)` | a Java class: static methods and fields with `$`, `$new(...)` |
 | `bio7_java_new(class, ...)` | a new Java object |
 | `bio7_java_ui(x)` | the methods of a Java object or class in the UI thread |
+| `bio7_java_source(file)` | compiles a Java source file (e.g., a panel designed with the WindowBuilder) with the compiler of Bio7: its class |
+| `bio7_java_listen(widget, event, fun)` | calls `fun(e)` for an event of an SWT widget (e.g., `"Selection"`, `"Modify"`, `"MouseDown"`); returns the id of the listener |
+| `bio7_java_unlisten(id)` | removes a listener |
 | `is_java(x)` | `TRUE` for a Java object |
 | `bio7_plot3d(..., title, xlab, ylab, zlab, log, xlim, ylim, zlim, aspect, legend, colorbar, font, html, show, plot, record)` | shows the layers as 3D plot in the 3D view (`log = "z"`, `html`: also as WebGL page); `plot = p` updates a shown plot (in each step, the camera is kept), `record = rec` adds a frame to a recorder |
 | `bio7_scatter3d(x, y, z, label, color, size, values, colormap, alpha, drop_lines)` | points (`x` also a data frame or matrix with 3 columns; `values`: colored with the color map) |

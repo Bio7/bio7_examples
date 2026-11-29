@@ -12,7 +12,7 @@ Bio7 compiles and runs the classes of this project (the packages in `src`).
 | `flow.models` | The Java models of the flows in Bio7_Flow_Examples/Models (harvest, predator-prey, metapopulation, sea turtle matrix, wildlife disease): each `main` sends its results to R |
 | `python` | Java and embedded Python; `python.gui`, `python.camera`, `python.templatematching` (GUIs with Python and OpenCV) |
 | `opengl` | The 3D view: drawing, camera, textures and models, plots (`opengl.plot3d`, `opengl.plotapi`), measurements, physics |
-| `gui` | `gui.swt` (SWT and Nebula widgets, dashboards), `gui.windowbuilder`, `gui.shiny`, `gui.web` (WindowBuilder designs as Shiny and JavaScript apps in the folders `shiny` and `web`, see WindowBuilderApps.md) |
+| `gui` | `gui.swt` (SWT and Nebula widgets, dashboards), `gui.windowbuilder` (also SamplePanel, DataEntryShell and BarChartPanel with the custom widget BarCanvas: designs used from R and Python, see the Bio7_API examples), `gui.shiny`, `gui.web` (WindowBuilder designs as Shiny and JavaScript apps in the folders `shiny` and `web`, see WindowBuilderApps.md) |
 | `geo` | `geo.gdal` (raster and vector data, terrain, habitat models), `geo.worldwind` (the globe) |
 | `workbench` | The Bio7 workbench: editor colors, progress in the console |
 | `deeplearning`, `arduino`, `profiling` | Deep learning segmentation, an Arduino on the serial port, profiling |
