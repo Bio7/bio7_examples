@@ -2,6 +2,7 @@
 __pycache__/
 *.pyc
 .settings/
-Bio7_Java_Examples/bin/
+Bio7_Java_Examples/bin/*
+!Bio7_Java_Examples/bin/info.txt
 *.class
 !Bio7_Java_Examples/src/imagej/AntiClumpDetector.class
