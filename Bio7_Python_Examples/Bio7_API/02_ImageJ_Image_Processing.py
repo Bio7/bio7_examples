@@ -8,9 +8,9 @@
 #
 # Requires: numpy, matplotlib
 
-import numpy as np
-import matplotlib.pyplot as plt
 import bio7
+import matplotlib.pyplot as plt
+import numpy as np
 
 img = bio7.image()
 print("Image:", img.dtype, img.shape)
