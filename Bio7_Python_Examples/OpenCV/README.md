@@ -9,6 +9,10 @@ shown in ImageJ as stacks or played frame by frame in one window
 Setup: Python Packages, the bundle "OpenCV" (`opencv-python-headless`: OpenCV
 without its own windows, because the images are shown in ImageJ). Some examples
 also need pandas and matplotlib (the bundle "Scientific").
+12_Webcam_ffmpeg_Recording.py needs ffmpeg with a camera input: on macOS an ffmpeg
+installed with Homebrew (`brew install ffmpeg`; the ffmpeg of the package
+`imageio-ffmpeg` has no camera input on macOS), on Windows and Linux an ffmpeg of the
+system or of `imageio-ffmpeg` (Python Packages: pip install imageio-ffmpeg).
 
 Without an open ImageJ image the examples ask for an image file, and the video
 examples ask for a video file, in the file dialogs of the Bio7 API
@@ -29,7 +33,8 @@ written to the temporary folder `bio7_opencv_examples`).
 | 08_ImageJ_Stack_to_Video.py | The current ImageJ stack written as an MP4/AVI video with time stamps |
 | 09_Template_Matching.py | Several shapes (templates) found in an image (multi-scale, non-maximum suppression) and selected in ImageJ: ROI Manager with one color per template, a combined selection |
 | 10_Webcam_Recording.py | The camera recorded into an ImageJ stack (time stamps, frame rate); PREVIEW: live view in ImageJ, or off for the fastest recording |
-| 11_Webcam_to_Virtual_Stack.py | The camera recorded to JPEG or TIFF files (written by several threads) and opened as ImageJ virtual stack: long recordings, also 4K (limited by the disk, not the memory) |
+| 11_Webcam_to_Virtual_Stack.py | The camera recorded to JPEG or TIFF files (written by several threads) and opened as ImageJ virtual stack: long recordings, also 4K (limited by the disk, not the memory); PRESET_4K: 3840 x 2160 as MJPEG at 30 frames/s, FOURCC and FPS requested from the camera |
+| 12_Webcam_ffmpeg_Recording.py | The camera recorded by ffmpeg (no frame passes through Python: the fastest, 4K at high frame rates): AVI with the MJPEG of the camera (Windows, Linux: stored as it is), opened directly as ImageJ virtual stack, or MP4 (HEVC with the hardware encoder on macOS); ffmpeg of imageio-ffmpeg or of the system (FFMPEG), LIST_ONLY lists the cameras and their modes |
 
 `template_matching.py` holds the functions of the template matching (test image, templates
 from ImageJ selections, detection, selection in ImageJ). The Java GUI
@@ -42,6 +47,15 @@ then "Detect and select in ImageJ".
 Java macro (the method `javaMacro` in `CameraRecorder.java`, fast: mean, motion, bright areas; edit
 it for your own measurements) or an ImageJ macro (returns `name=value` pairs) on each frame, and
 shows the measurements in a results table and a plot, the frames as stack and live.
+
+`ffmpeg_capture.py` records the camera with ffmpeg (example 12): it finds an ffmpeg which can read
+cameras, lists the cameras and their modes (format, size, frame rates), chooses the mode and builds
+the command of the recording. The pure Java GUI `Bio7_Java_Examples/src/python/camera/FfmpegRecorder.java`
+(no Python needed; `FfmpegCapture.java` is the Java version of `ffmpeg_capture.py`) does the same:
+Detect (ffmpeg, the cameras, a table of the modes of the selected camera; a click takes a mode), the
+size, frame rate, length and file (AVI or MP4), the progress of the recording, Stop (ffmpeg closes
+the file correctly) and the recording as virtual stack in ImageJ (MP4: decoded by ffmpeg,
+`FfmpegVirtualStack.java`; Open video... opens any video this way).
 
 Notes:
 

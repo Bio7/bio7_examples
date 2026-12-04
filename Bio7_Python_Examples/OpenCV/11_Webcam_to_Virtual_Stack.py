@@ -18,6 +18,13 @@
 # recording early. The virtual stack can be saved later as one file, or
 # converted (Image > Duplicate: into memory, e.g. a part of it).
 #
+# PRESET_4K = True: the fastest settings for 4K (3840 x 2160, MJPEG, 30
+# frames/s requested, JPEG files, no live view). The camera must support 4K
+# as MJPEG (most 4K webcams: 30 frames/s; higher rates often only at 1080p).
+# FOURCC = "MJPG" requests the compressed format from the camera: without it,
+# Windows and Linux often get uncompressed frames (4K: only a few frames/s
+# through USB). macOS: no effect (macOS decodes the frames).
+#
 # SOURCE: 0 is the first camera (1, 2, ... others), or the path of a video
 # file. macOS: Bio7 needs the permission for the camera (System Settings >
 # Privacy & Security > Camera).
@@ -41,6 +48,8 @@ import cv_samples  # noqa: E402
 
 SOURCE = 0                  # the camera (0, 1, ...) or a video file
 WIDTH, HEIGHT = 1920, 1080  # requested from the camera (4K: 3840, 2160)
+FPS = None                  # the frame rate requested from the camera (None: its default)
+FOURCC = None               # the format requested from the camera, e.g. "MJPG" (None: its default)
 SECONDS = 60                # the length of the recording
 GRAY = False                # 8-bit frames (smaller, faster)
 FORMAT = "jpg"              # "jpg" (small, lossy) or "tif" (lossless, large)
@@ -49,6 +58,11 @@ WRITERS = 4                 # threads writing the files
 PREVIEW = True              # a live view in ImageJ while recording
 PREVIEW_EVERY = 10          # show every n-th frame (a 4K frame costs time to show)
 FOLDER = None               # None: the directory dialog of Bio7
+PRESET_4K = False           # True: the settings for 4K below (overrides the ones above)
+
+if PRESET_4K:
+    WIDTH, HEIGHT, FPS, FOURCC = 3840, 2160, 30, "MJPG"
+    FORMAT, PREVIEW = "jpg", False
 
 # The folder of the frames (a new subfolder for each recording)
 base = FOLDER or cv_samples.choose_folder("Select the folder for the recorded frames") or cv_samples.folder()
@@ -57,8 +71,12 @@ os.makedirs(folder)
 params = [cv2.IMWRITE_JPEG_QUALITY, JPEG_QUALITY] if FORMAT == "jpg" else [cv2.IMWRITE_TIFF_COMPRESSION, 1]
 cv2.setNumThreads(1)        # one encoding thread per frame, the writers in parallel
 
-width, height, fps = cam.open_camera(SOURCE, WIDTH, HEIGHT)
-print("Source %r: %d x %d, %s frames/s (reported)" % (SOURCE, width, height, "%.0f" % fps if fps else "?"))
+width, height, fps = cam.open_camera(SOURCE, WIDTH, HEIGHT, FPS, FOURCC)
+print("Source %r: %d x %d, %s frames/s (reported)%s" % (SOURCE, width, height, "%.0f" % fps if fps else "?",
+                                                      ", format " + cam.fourcc() if cam.is_camera() and cam.fourcc() else ""))
+if (width, height) != (WIDTH, HEIGHT) and cam.is_camera():
+    print("  requested %d x %d: the camera chose %d x %d (it doesn't support the size%s)"
+          % (WIDTH, HEIGHT, width, height, " as " + FOURCC if FOURCC else ""))
 print("Frames:", folder)
 
 # The writers: frames from a queue (limited: if the disk is too slow, the recording waits)

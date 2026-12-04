@@ -3,9 +3,11 @@
 # source, grab frames as numpy arrays for ImageJ (RGB or gray), close it.
 #
 #   open_camera(0)            the first camera (1, 2, ...: others), or a video file path
+#   open_camera(0, 3840, 2160, 30, "MJPG")   4K at 30 frames/s as MJPEG (see fourcc below)
 #   frame = grab()            the next frame: RGB uint8 (h, w, 3) or gray (h, w); None at the end
 #   frame = read_bgr()        the next frame as OpenCV has it (BGR, for cv2.imwrite)
 #   info()                    width, height and frame rate
+#   fourcc()                  the format the camera delivers (e.g. "MJPG", "YUY2")
 #   close()
 #
 # macOS: Bio7 needs the permission for the camera. The first time OpenCV
@@ -25,9 +27,15 @@ _cap = None
 _source = None
 
 
-def open_camera(source=0, width=None, height=None, fps=None):
+def open_camera(source=0, width=None, height=None, fps=None, fourcc=None):
     """Opens a camera (its index) or a video file. width, height, fps: requested
-    from the camera (it may choose the nearest values it supports)."""
+    from the camera (it may choose the nearest values it supports).
+
+    fourcc: the format requested from the camera, e.g. "MJPG". Large sizes at
+    high frame rates (4K at 30 frames/s) need a compressed format: uncompressed
+    (YUY2) 4K is limited by USB to a few frames/s. Windows and Linux: the
+    camera often delivers YUY2 if nothing is requested. macOS: no effect (the
+    frames are always decoded by macOS). None: the default of the camera."""
     global _cap, _source
     close()
     if isinstance(source, str) and source.strip().isdigit():
@@ -44,6 +52,8 @@ def open_camera(source=0, width=None, height=None, fps=None):
                     if sys.platform == "darwin" else " (is a camera connected and not used by another program?)")
         raise RuntimeError("The camera/video %r could not be opened%s" % (source, hint))
     if isinstance(source, int):
+        if fourcc:                                         # before the size: the size depends on the format
+            cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*fourcc))
         if width:
             cap.set(cv2.CAP_PROP_FRAME_WIDTH, int(width))
         if height:
@@ -81,6 +91,16 @@ def read_bgr():
         raise RuntimeError("No camera is open (open_camera())")
     ok, frame = _cap.read()
     return frame if ok else None
+
+
+def fourcc():
+    """The format of the frames of the open source as text (e.g. "MJPG",
+    "YUY2"; "" if the backend doesn't report it, e.g. on macOS)."""
+    if _cap is None:
+        raise RuntimeError("No camera is open (open_camera())")
+    code = int(_cap.get(cv2.CAP_PROP_FOURCC))
+    text = "".join(chr((code >> 8 * i) & 0xFF) for i in range(4))
+    return text if code > 0 and text.isprintable() else ""
 
 
 def is_camera():
