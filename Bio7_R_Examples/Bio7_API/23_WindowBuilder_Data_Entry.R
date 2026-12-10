@@ -16,8 +16,9 @@
 # Start R in Bio7 and run the script in the R editor or with source().
 
 ui <- bio7_java_ui
-workspace <- J("org.eclipse.core.resources.ResourcesPlugin")$getWorkspace()$getRoot()$getLocation()$toOSString()
-DataEntryShell <- bio7_java_source(file.path(workspace, "Bio7_Java_Examples", "src", "gui", "windowbuilder", "DataEntryShell.java"))
+# The project Bio7_Java_Examples where it is (also imported from another folder, e.g., a git repository)
+java_examples <- J("org.eclipse.core.resources.ResourcesPlugin")$getWorkspace()$getRoot()$getProject("Bio7_Java_Examples")$getLocation()$toOSString()
+DataEntryShell <- bio7_java_source(file.path(java_examples, "src", "gui", "windowbuilder", "DataEntryShell.java"))
 
 shell <- ui(DataEntryShell)$new()
 w <- list(species = ui(shell)$getSpecies(), habitat = ui(shell)$getHabitat(), count = ui(shell)$getCount(),

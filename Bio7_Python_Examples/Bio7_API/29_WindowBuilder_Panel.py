@@ -26,9 +26,9 @@ Work = java.com.eco.bio7.collection.Work
 CustomView = java.com.eco.bio7.collection.CustomView
 SWT = java.org.eclipse.swt.SWT
 
-# The Java file of the panel in the workspace
-workspace = java.org.eclipse.core.resources.ResourcesPlugin.getWorkspace().getRoot().getLocation().toOSString()
-source = os.path.join(workspace, "Bio7_Java_Examples", "src", "gui", "windowbuilder", "SamplePanel.java")
+# The project Bio7_Java_Examples where it is (also imported from another folder, e.g., a git repository)
+java_examples = java.org.eclipse.core.resources.ResourcesPlugin.getWorkspace().getRoot().getProject("Bio7_Java_Examples").getLocation().toOSString()
+source = os.path.join(java_examples, "src", "gui", "windowbuilder", "SamplePanel.java")
 SamplePanel = java.source(source)
 print("Compiled:", source)
 

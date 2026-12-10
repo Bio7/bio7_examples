@@ -20,9 +20,9 @@ CustomView <- J("com.eco.bio7.collection.CustomView")
 SWT <- J("org.eclipse.swt.SWT")
 ui <- bio7_java_ui
 
-# The Java file of the panel in the workspace
-workspace <- J("org.eclipse.core.resources.ResourcesPlugin")$getWorkspace()$getRoot()$getLocation()$toOSString()
-source_file <- file.path(workspace, "Bio7_Java_Examples", "src", "gui", "windowbuilder", "SamplePanel.java")
+# The project Bio7_Java_Examples where it is (also imported from another folder, e.g., a git repository)
+java_examples <- J("org.eclipse.core.resources.ResourcesPlugin")$getWorkspace()$getRoot()$getProject("Bio7_Java_Examples")$getLocation()$toOSString()
+source_file <- file.path(java_examples, "src", "gui", "windowbuilder", "SamplePanel.java")
 SamplePanel <- bio7_java_source(source_file)
 cat("Compiled:", source_file, "\n")
 

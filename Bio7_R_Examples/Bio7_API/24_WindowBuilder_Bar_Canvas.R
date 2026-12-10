@@ -21,8 +21,9 @@ CustomView <- J("com.eco.bio7.collection.CustomView")
 SWT <- J("org.eclipse.swt.SWT")
 ui <- bio7_java_ui
 
-workspace <- J("org.eclipse.core.resources.ResourcesPlugin")$getWorkspace()$getRoot()$getLocation()$toOSString()
-BarChartPanel <- bio7_java_source(file.path(workspace, "Bio7_Java_Examples", "src", "gui", "windowbuilder", "BarChartPanel.java"))
+# The project Bio7_Java_Examples where it is (also imported from another folder, e.g., a git repository)
+java_examples <- J("org.eclipse.core.resources.ResourcesPlugin")$getWorkspace()$getRoot()$getProject("Bio7_Java_Examples")$getLocation()$toOSString()
+BarChartPanel <- bio7_java_source(file.path(java_examples, "src", "gui", "windowbuilder", "BarChartPanel.java"))
 
 CUSTOM <- "com.eco.bio7.CustomPerspective"
 Work$openPerspective(CUSTOM)
