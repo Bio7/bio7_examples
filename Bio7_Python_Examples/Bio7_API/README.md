@@ -41,6 +41,8 @@ Start Python with the Python button of the main toolbar (or the console).
 | 29_WindowBuilder_Panel.py | A panel designed with the WindowBuilder (`Bio7_Java_Examples/src/gui/windowbuilder/SamplePanel.java`) compiled with `java.source`, created in the Custom perspective; its widgets call Python (`java.listen`): a histogram explorer |
 | 30_WindowBuilder_Data_Entry.py | A window designed with the WindowBuilder (`DataEntryShell.java`): a form, buttons and a table which call Python; the observations as list (and pandas pivot table), a summary and a CSV file |
 | 31_WindowBuilder_Bar_Canvas.py | A custom widget which paints in Java (`BarCanvas` in `BarChartPanel`, designed with the WindowBuilder): Python computes the data (`setValues` with a numpy array, `setLabels`), a click selects the bar under the mouse (`getBarAt`), the arrow keys move the selection, an animation of 120 frames |
+| 32_Java_API.py | The Java API with `bio7.java` (as `04_Java_API.R`): classes, constructors, static methods and fields, an ImageJ image from numpy and its pixels back, statistics, ROIs and an overlay, Java collections and maps, dates, varargs, Java exceptions, the Bio7 API (`FileRoot`, `Bio7Dialog`, `Work`), `dir()` and `java.is_java` |
+| 33_SWT_Widgets_and_Listeners.py | Many SWT widgets in a custom view (`CustomView`) with listeners (`java.listen`): texts, combo, spinner, date, buttons, check box, radio buttons in a group, toggle, list, scale, slider, progress bar, a table, a tree and a link on three tabs; an event log (as `25_SWT_Widgets_and_Listeners.R`) |
 
 The Java API (`from bio7 import java`): `java.ij.IJ` (or `java.type("ij.IJ")`) is a class, calling it
 creates an object, its static methods and fields are attributes. Java objects are proxies with their

@@ -34,6 +34,7 @@ Start R in Bio7 (embedded R) and run the scripts in the R editor or with
 | 22_WindowBuilder_Panel.R | A panel designed with the WindowBuilder (`Bio7_Java_Examples/src/gui/windowbuilder/SamplePanel.java`) compiled with `bio7_java_source`, created in the Custom perspective; its widgets call R (`bio7_java_listen`): a histogram explorer |
 | 23_WindowBuilder_Data_Entry.R | A window designed with the WindowBuilder (`DataEntryShell.java`): a form, buttons and a table which call R; the observations in a data frame, a cross table, a bar plot and a CSV file |
 | 24_WindowBuilder_Bar_Canvas.R | A custom widget which paints in Java (`BarCanvas` in `BarChartPanel`, designed with the WindowBuilder): R computes the data (`setValues`, `setLabels`), a click selects the bar under the mouse (`getBarAt`), the arrow keys move the selection, an animation of 120 frames |
+| 25_SWT_Widgets_and_Listeners.R | Many SWT widgets in a custom view (`CustomView`) with listeners (`bio7_java_listen`): texts, combo, spinner, date, buttons, check box, radio buttons in a group, toggle, list, scale, slider, progress bar, a table, a tree and a link on three tabs; an event log (as `33_SWT_Widgets_and_Listeners.py`) |
 
 ## The functions
 
