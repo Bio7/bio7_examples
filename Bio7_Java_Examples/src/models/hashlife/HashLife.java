@@ -1,4 +1,4 @@
-package models.hashlife;
+ package models.hashlife;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
